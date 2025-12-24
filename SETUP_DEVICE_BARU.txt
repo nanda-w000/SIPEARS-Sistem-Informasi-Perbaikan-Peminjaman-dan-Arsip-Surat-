@@ -1,0 +1,498 @@
+================================================================================
+PANDUAN SETUP WEBSITE DI DEVICE BARU
+Sistem Informasi Terpadu KODIKLAT TNI-AD
+================================================================================
+
+Panduan ini menjelaskan langkah-langkah untuk menjalankan website ini di
+komputer/device baru.
+
+================================================================================
+PERSYARATAN SISTEM
+================================================================================
+
+Software yang Harus Terinstall:
+--------------------------------
+
+1. PHP versi 8.2 atau lebih tinggi
+   - Download: https://www.php.net/downloads
+   - Atau gunakan XAMPP/Laragon yang sudah include PHP
+
+2. Composer (PHP Package Manager)
+   - Download: https://getcomposer.org/download/
+
+3. Node.js & NPM (versi 18 atau lebih tinggi)
+   - Download: https://nodejs.org/
+
+4. MySQL Database Server
+   - Bisa menggunakan XAMPP, Laragon, atau MySQL standalone
+   - Download XAMPP: https://www.apachefriends.org/
+
+5. Git (opsional, untuk clone repository)
+   - Download: https://git-scm.com/
+
+================================================================================
+LANGKAH-LANGKAH SETUP
+================================================================================
+
+LANGKAH 1: Copy/Transfer File Website
+--------------------------------------
+
+Cara 1 - Menggunakan Git (jika project ada di repository):
+   git clone [URL_REPOSITORY] nama_folder
+
+Cara 2 - Copy Manual:
+   - Copy seluruh folder website ke lokasi yang diinginkan
+   - Contoh lokasi:
+     * Windows: C:\xampp\htdocs\nama_folder
+     * Linux/Mac: /var/www/html/nama_folder
+   
+   PENTING: Jangan copy folder node_modules dan vendor (terlalu besar)
+            Folder ini akan di-generate ulang nanti
+
+
+LANGKAH 2: Setup Database
+--------------------------
+
+1. Nyalakan MySQL Server
+   - Jika pakai XAMPP: Start MySQL di XAMPP Control Panel
+   - Jika pakai Laragon: Start All
+
+2. Buat Database Baru
+   a. Buka phpMyAdmin: http://localhost/phpmyadmin
+   b. Klik "New" atau "Database"
+   c. Nama database: 3website
+   d. Collation: utf8mb4_unicode_ci
+   e. Klik "Create"
+
+   Atau via Command Line MySQL:
+   ```
+   mysql -u root -p
+   CREATE DATABASE 3website CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   EXIT;
+   ```
+
+
+LANGKAH 3: Setup File Environment (.env)
+-----------------------------------------
+
+1. Copy file .env.example menjadi .env
+   
+   Windows (PowerShell):
+   ```
+   copy .env.example .env
+   ```
+   
+   Linux/Mac:
+   ```
+   cp .env.example .env
+   ```
+
+2. Edit file .env dengan text editor
+   Sesuaikan konfigurasi database:
+   
+   ```
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=3website
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+   
+   Catatan:
+   - DB_PASSWORD: kosongkan jika tidak ada password (default XAMPP)
+   - Jika ada password MySQL, isi sesuai password yang diset
+
+
+LANGKAH 4: Install Dependencies PHP (Composer)
+-----------------------------------------------
+
+Buka Terminal/Command Prompt di folder project, lalu jalankan:
+
+```
+composer install
+```
+
+Proses ini akan:
+- Download semua package PHP yang dibutuhkan
+- Membuat folder vendor/
+- Waktu: 2-5 menit (tergantung koneksi internet)
+
+Jika ada error "composer not found":
+- Windows: Restart Command Prompt setelah install Composer
+- Linux/Mac: Cek PATH atau gunakan: php composer.phar install
+
+
+LANGKAH 5: Generate Application Key
+------------------------------------
+
+Jalankan command:
+
+```
+php artisan key:generate
+```
+
+Command ini akan:
+- Menggenerate APP_KEY di file .env
+- Key ini untuk enkripsi data session dan cookies
+
+
+LANGKAH 6: Install Dependencies JavaScript (NPM)
+-------------------------------------------------
+
+Jalankan command:
+
+```
+npm install
+```
+
+Proses ini akan:
+- Download semua package JavaScript yang dibutuhkan
+- Membuat folder node_modules/
+- Waktu: 3-10 menit (tergantung koneksi internet)
+
+
+LANGKAH 7: Setup Storage Links
+-------------------------------
+
+Jalankan command:
+
+```
+php artisan storage:link
+```
+
+Command ini membuat symbolic link agar file upload bisa diakses public
+
+
+LANGKAH 8: Migrasi Database & Seeding
+--------------------------------------
+
+1. Jalankan Migrasi (membuat table di database):
+   ```
+   php artisan migrate
+   ```
+   
+   Ketik "yes" jika diminta konfirmasi
+   
+   Proses ini akan membuat semua table yang dibutuhkan:
+   - users
+   - service_items
+   - borrowing_items
+   - archive_letters
+   - dll
+
+2. Jalankan Seeder (isi data default):
+   ```
+   php artisan db:seed
+   ```
+   
+   Proses ini akan mengisi data:
+   - User admin untuk setiap modul
+   - Data sample (jika ada)
+   - Permissions & roles
+
+
+LANGKAH 9: Set Permission Folder (Linux/Mac Only)
+--------------------------------------------------
+
+Jika menggunakan Linux/Mac, set permission untuk folder storage & cache:
+
+```
+chmod -R 775 storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache
+```
+
+Windows tidak perlu langkah ini
+
+
+LANGKAH 10: Jalankan Website
+-----------------------------
+
+Ada 2 cara menjalankan website:
+
+CARA 1 - Development Mode (Recommended untuk testing):
+   
+   Jalankan 3 command ini (di terminal terpisah atau gunakan cara composer):
+   
+   Terminal 1 - Web Server:
+   ```
+   php artisan serve
+   ```
+   
+   Terminal 2 - Queue Worker (untuk background jobs):
+   ```
+   php artisan queue:work
+   ```
+   
+   Terminal 3 - Vite Dev Server (untuk compile assets):
+   ```
+   npm run dev
+   ```
+   
+   ATAU jalankan sekaligus dengan 1 command:
+   ```
+   composer dev
+   ```
+   
+   Akses website di: http://127.0.0.1:8000
+
+
+CARA 2 - Production Mode (Deploy di XAMPP/Laragon):
+   
+   1. Build assets untuk production:
+      ```
+      npm run build
+      ```
+   
+   2. Copy folder project ke htdocs (jika belum)
+   
+   3. Setup Virtual Host atau akses via:
+      http://localhost/nama_folder/public
+   
+   4. Setup Queue Worker sebagai background service
+      (dokumentasi terpisah untuk production)
+
+
+================================================================================
+KREDENSIAL LOGIN DEFAULT
+================================================================================
+
+Setelah setup selesai, gunakan kredensial ini untuk login:
+
+Modul Service Barang:
+----------------------
+NRP      : 31240001
+Password : password
+
+
+Modul Peminjaman Barang:
+-------------------------
+Admin:
+NRP      : 31230005
+Password : password
+
+User Biasa (Peminjam):
+- Bisa register sendiri via halaman register
+
+
+Modul Arsip Surat:
+------------------
+Admin:
+NRP      : 31220001
+Password : password
+
+Co-Admin:
+NRP      : 31220002
+Password : password
+
+User:
+NRP      : 31220003
+Password : password
+
+
+================================================================================
+VERIFIKASI SETUP BERHASIL
+================================================================================
+
+Cek hal-hal berikut:
+
+1. Website bisa dibuka di browser
+   ✓ http://127.0.0.1:8000 menampilkan landing page
+
+2. Database terisi
+   ✓ Cek phpMyAdmin, ada table users, service_items, dll
+   ✓ Table users ada data admin
+
+3. Bisa login
+   ✓ Coba login dengan kredensial default di atas
+
+4. Upload file berfungsi
+   ✓ Coba upload lampiran di modul Arsip Surat
+
+5. Styling muncul dengan benar
+   ✓ Tidak ada broken CSS/JavaScript
+   ✓ Icon Bootstrap muncul
+
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: composer install error "Your requirements could not be resolved"
+Solusi:
+- Cek PHP versi: php --version (harus 8.2+)
+- Update composer: composer self-update
+- Hapus composer.lock, lalu composer install lagi
+
+
+Problem: npm install error atau sangat lambat
+Solusi:
+- Hapus folder node_modules dan file package-lock.json
+- Jalankan: npm cache clean --force
+- Jalankan: npm install lagi
+
+
+Problem: php artisan migrate error "Access denied for user"
+Solusi:
+- Cek kredensial database di file .env
+- Pastikan MySQL sudah running
+- Test koneksi: php artisan db:show
+
+
+Problem: php artisan serve error "Address already in use"
+Solusi:
+- Ada service lain di port 8000
+- Gunakan port lain: php artisan serve --port=8001
+
+
+Problem: Website blank atau error 500
+Solusi:
+- Cek file .env sudah ada dan benar
+- Cek APP_KEY sudah ter-generate
+- Set APP_DEBUG=true di .env untuk lihat error detail
+- Cek permission folder storage (Linux/Mac)
+- Lihat log di: storage/logs/laravel.log
+
+
+Problem: CSS/JavaScript tidak muncul
+Solusi:
+- Jalankan: npm run dev atau npm run build
+- Clear cache browser (Ctrl+Shift+Del)
+- Hard refresh (Ctrl+F5)
+
+
+Problem: Upload file error
+Solusi:
+- Pastikan sudah jalankan: php artisan storage:link
+- Cek permission folder storage/app/public
+- Cek php.ini: upload_max_filesize dan post_max_size
+
+
+Problem: Session error atau logout terus
+Solusi:
+- Hapus folder bootstrap/cache/*
+- Jalankan: php artisan config:clear
+- Jalankan: php artisan cache:clear
+- Restart server
+
+
+================================================================================
+FILE/FOLDER YANG TIDAK PERLU DI-COPY
+================================================================================
+
+Saat transfer ke device baru, JANGAN copy folder/file berikut:
+
+❌ node_modules/          (akan di-generate ulang oleh npm install)
+❌ vendor/                (akan di-generate ulang oleh composer install)
+❌ storage/logs/*.log     (file log lama)
+❌ storage/framework/cache/*
+❌ storage/framework/sessions/*
+❌ storage/framework/views/*
+❌ bootstrap/cache/*
+❌ .env                   (copy .env.example saja, lalu edit manual)
+❌ public/storage         (akan di-generate oleh storage:link)
+
+File yang HARUS di-copy:
+✓ Semua file source code (app/, resources/, routes/, dll)
+✓ composer.json & composer.lock
+✓ package.json & package-lock.json
+✓ .env.example
+✓ database/migrations/*
+✓ database/seeders/*
+✓ public/* (kecuali storage)
+✓ config/*
+✓ File dokumentasi (README.md, PANDUAN_PENGGUNAAN.txt, dll)
+
+
+================================================================================
+TIPS DEPLOYMENT
+================================================================================
+
+Untuk Production Server:
+------------------------
+
+1. Set environment production di .env:
+   ```
+   APP_ENV=production
+   APP_DEBUG=false
+   ```
+
+2. Optimize aplikasi:
+   ```
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   php artisan optimize
+   ```
+
+3. Build assets production:
+   ```
+   npm run build
+   ```
+
+4. Setup Queue Worker sebagai service
+   (gunakan Supervisor di Linux)
+
+5. Setup Cron Job untuk scheduled tasks:
+   ```
+   * * * * * cd /path-to-project && php artisan schedule:run >> /dev/null 2>&1
+   ```
+
+6. Gunakan web server proper (Apache/Nginx) bukan php artisan serve
+
+
+Untuk Sharing ke Tim:
+----------------------
+
+1. Push ke Git repository (jangan include file sensitif)
+2. Buat file .env.example dengan nilai default
+3. Dokumentasikan di README.md
+4. Share credentials admin lewat jalur aman (bukan di Git)
+5. Backup database untuk migrasi data
+
+
+================================================================================
+CHECKLIST SEBELUM RUNNING
+================================================================================
+
+Gunakan checklist ini untuk memastikan setup lengkap:
+
+□ PHP 8.2+ terinstall
+□ Composer terinstall
+□ Node.js & NPM terinstall
+□ MySQL Server running
+□ Database "3website" sudah dibuat
+□ File .env sudah dibuat dan dikonfigurasi
+□ composer install berhasil
+□ npm install berhasil
+□ php artisan key:generate sudah dijalankan
+□ php artisan migrate berhasil
+□ php artisan db:seed berhasil
+□ php artisan storage:link berhasil
+□ Server berjalan (php artisan serve atau XAMPP)
+□ Website bisa diakses di browser
+□ Bisa login dengan kredensial default
+
+
+================================================================================
+KONTAK & SUPPORT
+================================================================================
+
+Jika masih ada kendala dalam setup, hubungi:
+
+Admin Service      : admin-service@kodiklat.mil
+Admin Peminjaman   : admin-peminjaman@kodiklat.mil  
+Admin Arsip        : admin-arsip@kodiklat.mil
+
+Hotline            : 0812-XXXX-XXXX
+
+
+================================================================================
+
+Versi Panduan      : 1.0
+Dibuat             : 11 November 2025
+Framework          : Laravel 12
+PHP Version        : 8.2+
+Database           : MySQL
+
+================================================================================

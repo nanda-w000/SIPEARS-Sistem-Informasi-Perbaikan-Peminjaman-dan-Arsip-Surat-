@@ -1,0 +1,491 @@
+================================================================================
+PANDUAN PENGGUNAAN SISTEM
+Sistem Informasi Terpadu KODIKLAT TNI-AD
+================================================================================
+
+--------------------------------------------------------------------------------
+DAFTAR ISI
+--------------------------------------------------------------------------------
+
+1. Pendahuluan
+2. Modul Service Barang
+3. Modul Peminjaman Barang
+4. Modul Arsip Surat
+5. FAQ & Troubleshooting
+
+================================================================================
+PENDAHULUAN
+================================================================================
+
+Tentang Sistem
+--------------
+Sistem Informasi Terpadu KODIKLAT TNI-AD mengintegrasikan 3 modul:
+- Service Barang: Tracking service barang rusak
+- Peminjaman Barang: Peminjaman inventaris
+- Arsip Surat: Arsip surat masuk/keluar
+
+Persyaratan
+-----------
+- Browser modern (Chrome, Firefox, Edge)
+- Koneksi internet stabil
+- Akun pengguna terdaftar
+
+Cara Akses
+----------
+1. Buka: http://127.0.0.1:8000
+2. Pilih modul yang diinginkan
+
+[GAMBAR: Halaman Landing]
+
+================================================================================
+MODUL SERVICE BARANG
+================================================================================
+
+Akses Public (Tanpa Login)
+---------------------------
+URL: http://127.0.0.1:8000/service
+
+Fitur Public:
+- Melihat daftar service
+- Mencari barang
+- Melihat detail barang
+
+[GAMBAR: Halaman Service Public]
+
+Login Admin Service
+-------------------
+Kredensial Default:
+- NRP: 31240001
+- Password: password
+
+[GAMBAR: Login Service]
+
+Fitur Admin
+-----------
+
+1. Menambah Laporan Service
+   a. Klik tombol "Tambah Laporan"
+   b. Isi form:
+      - Nomor Registrasi (contoh: 12245)
+      - Nama Barang (contoh: Pulpen)
+      - Status: Belum/Telah Diperbaiki
+      - Tanggal Mulai (dd/mm/yyyy)
+      - Tanggal Selesai (opsional)
+   c. Klik "Simpan"
+
+   [GAMBAR: Form Tambah Laporan]
+
+2. Mengedit Laporan
+   a. Klik tombol "Aksi" lalu pilih "Edit"
+   b. Ubah data
+   c. Klik "Update"
+
+   [GAMBAR: Edit Laporan]
+
+3. Menghapus Laporan
+   a. Klik "Aksi" lalu pilih "Hapus"
+   b. Konfirmasi
+   c. Data terhapus permanen
+
+   PERINGATAN: Data tidak dapat dikembalikan!
+
+4. Mencari Data
+   a. Ketik nomor/nama di kolom pencarian
+   b. Klik "Cari"
+
+================================================================================
+MODUL PEMINJAMAN BARANG
+================================================================================
+
+Registrasi Akun
+---------------
+1. Klik "Peminjaman Barang" di landing
+2. Klik "Login" lalu pilih "Register di sini"
+3. Isi form:
+   - Nama lengkap
+   - NRP
+   - Pangkat
+   - Email
+   - Password (min 8 karakter)
+   - Confirm Password
+4. Klik "Register"
+
+[GAMBAR: Form Registrasi]
+
+Login Peminjam
+--------------
+1. Masukkan NRP
+2. Masukkan Password
+3. Klik "Masuk"
+
+[GAMBAR: Login Peminjaman]
+
+Fitur User Peminjam
+-------------------
+
+1. Melihat Daftar Peminjaman
+   
+   Default: SEMUA data peminjaman ditampilkan (tanpa filter)
+   
+   Info Ditampilkan:
+   - Nama Barang (dengan jumlah)
+   - Nama Peminjam (dengan icon)
+   - Total Pinjam (badge biru)
+   - Tgl Pinjam/Kembali
+   - Status: Sudah kembali atau "Belum Kembali"
+   
+   [GAMBAR: Daftar Peminjaman]
+
+2. Filter Data per Periode
+   a. Pilih Bulan & Tahun di dropdown
+   b. Klik "Tampilkan Data"
+   c. Data ter-filter sesuai periode
+   
+   Tips: Filter hanya aktif setelah klik tombol, default menampilkan semua data
+   
+   [GAMBAR: Filter Peminjaman]
+
+3. Cetak Surat Peminjaman
+   - Klik "Cetak Surat" (Button biru, 150px)
+   - Tab baru terbuka dengan surat resmi
+   - Siap cetak (Ctrl+P) atau simpan PDF
+   
+   [GAMBAR: Cetak Surat]
+
+Admin Peminjaman
+----------------
+
+Kredensial:
+- NRP: 31230005
+- Password: password
+
+Menu Tambahan Admin:
+- Manajemen User
+- Manajemen Barang
+
+[GAMBAR: Menu Admin]
+
+1. Manajemen Hak Akses User
+   
+   Akses: Klik "Manajemen User" di menu navigasi
+   
+   Halaman ini menampilkan daftar semua user terdaftar dengan informasi lengkap
+   dan memungkinkan admin mengatur hak akses pengguna.
+   
+   Informasi yang Ditampilkan:
+   - No: Nomor urut
+   - Nama: Nama lengkap user
+   - NRP: Nomor Registrasi Pokok
+   - Pangkat: Pangkat user (contoh: User Tester, Peminjam Tester)
+   - Email: Alamat email user
+   - Status User: Badge status (USER BIASA atau admin)
+   - Aksi: Tombol aksi manajemen
+   
+   [GAMBAR: Manajemen Hak Akses User]
+   
+   Fitur Utama:
+   
+   a. Melihat Daftar User
+      - Tabel menampilkan semua user yang telah terdaftar
+      - Status user ditampilkan dengan badge:
+        * USER BIASA: Badge abu-abu untuk user regular
+        * Admin: Untuk user dengan hak akses admin
+   
+   b. Mengubah Hak Akses User (Promosi ke Admin)
+      - Untuk user dengan status "USER BIASA", tersedia tombol "Jadikan Admin" (hijau)
+      - Klik tombol "Jadikan Admin" untuk mempromosikan user biasa menjadi admin
+      - User yang sudah admin tidak memiliki tombol ini
+      - Admin memiliki akses penuh ke:
+        * Daftar Peminjaman
+        * Manajemen User
+        * Manajemen Barang
+   
+   c. Informasi User
+      - Setiap user ditampilkan dengan informasi lengkap
+      - Data dapat digunakan untuk verifikasi identitas
+      - Email dapat digunakan untuk komunikasi
+   
+   Tips:
+   - Pastikan hanya memberikan akses admin kepada user yang terpercaya
+   - User biasa hanya dapat melihat daftar peminjaman dan mencetak surat
+   - Admin dapat mengelola seluruh sistem peminjaman
+   
+   Catatan Keamanan:
+   - Hak akses admin memberikan kontrol penuh atas sistem
+   - Verifikasi identitas sebelum mempromosikan user ke admin
+   - Gunakan fitur ini dengan hati-hati
+
+2. Manajemen Barang
+   
+   Menambah Barang:
+   a. Klik "Tambah Barang"
+   b. Isi:
+      - Nama Barang
+      - Jumlah stock
+      - Kategori
+      - Deskripsi
+   c. Klik "Simpan"
+   
+   [GAMBAR: Tambah Barang]
+   
+   Mengedit/Hapus Barang:
+   - Klik "Edit" untuk ubah data
+   - Klik "Hapus" untuk hapus barang
+
+================================================================================
+MODUL ARSIP SURAT
+================================================================================
+
+Login Arsip
+-----------
+
+Kredensial Default:
+
+Role        NRP         Password    Akses
+--------    --------    --------    ---------------------
+Admin       31220001    password    Full access
+Co-Admin    31220002    password    Tanpa manage users
+User        31220003    password    Add & view only
+
+[GAMBAR: Login Arsip]
+
+Dashboard
+---------
+
+Widget Statistik:
+- Total Surat
+- Bulan Ini
+- Surat Masuk
+- Surat Keluar
+
+Aksi Cepat:
+- Tambah Surat
+- Lihat Daftar
+- Surat Masuk
+- Surat Keluar
+
+[GAMBAR: Dashboard]
+
+Mengelola Surat
+---------------
+
+1. Daftar Surat
+   
+   Akses: Klik "Daftar Surat"
+   
+   Info Ditampilkan:
+   - Tanggal & Nomor
+   - Judul
+   - Arsip (Masuk/Keluar)
+   - Jenis & Klasifikasi
+   - Lampiran
+   
+   [GAMBAR: Daftar Surat]
+
+2. Filter & Pencarian
+   
+   Filter Tersedia:
+   - Cari (judul/nomor/pengirim/penerima)
+   - Arsip Surat (Semua/Masuk/Keluar)
+   - Klasifikasi
+   - Jenis Surat
+   - Rentang Tanggal
+   - Sorting
+   
+   Cara:
+   a. Isi filter
+   b. Klik "Cari"
+   c. Untuk reset: klik "Reset"
+   
+   [GAMBAR: Filter Surat]
+
+3. Tambah Surat Baru
+   
+   Syarat: Admin/Co-Admin/User Arsip
+   
+   Langkah:
+   a. Klik "Tambah Surat"
+   b. Isi data surat:
+      - Nomor Surat (001/S/2025)
+      - Tanggal (dd/mm/yyyy)
+      - Judul
+      - Arsip (Masuk/Keluar)
+      - Jenis Surat
+      - Klasifikasi
+      - Pengirim/Penerima
+   c. Upload lampiran (opsional)
+      - Format: PDF, DOC, XLS, JPG, PNG
+      - Max 10MB per file
+   d. Klik "Simpan Surat"
+   
+   [GAMBAR: Form Tambah Surat]
+
+4. Detail Surat
+   a. Klik judul surat
+   b. Lihat info lengkap
+   c. Download lampiran (login required)
+   
+   [GAMBAR: Detail Surat]
+
+5. Edit Surat
+   
+   Syarat: Admin/Co-Admin
+   
+   a. Buka detail surat
+   b. Klik "Edit Surat"
+   c. Ubah data
+   d. Upload/hapus lampiran
+   e. Klik "Update"
+   
+   [GAMBAR: Edit Surat]
+
+6. Hapus Surat (Soft Delete)
+   
+   Syarat: Admin/Co-Admin
+   
+   a. Klik "Hapus" di kolom aksi
+   b. Konfirmasi
+   c. Surat pindah ke Trash
+   
+   [GAMBAR: Hapus Surat]
+
+Manajemen Trash
+---------------
+
+Syarat: Admin/Co-Admin
+
+Akses Trash:
+1. Klik "Trash" di Daftar Surat
+
+[GAMBAR: Trash]
+
+Pulihkan Surat:
+1. Klik "Pulihkan"
+2. Konfirmasi
+3. Surat kembali ke daftar
+
+Hapus Permanen:
+1. Klik "Hapus Permanen"
+2. Konfirmasi
+3. Surat & lampiran terhapus permanent
+
+PERINGATAN: Tidak dapat di-undo!
+
+Export & Print
+--------------
+
+Export CSV:
+1. (Opsional) Filter data
+2. Klik "Export"
+3. Download CSV
+
+[GAMBAR: Export]
+
+Print:
+1. (Opsional) Filter data
+2. Klik "Print"
+3. Tab baru terbuka
+4. Tekan Ctrl+P
+
+[GAMBAR: Print]
+
+Manajemen Users (Admin Only)
+-----------------------------
+
+Akses: Klik "Users"
+
+[GAMBAR: Manajemen Users]
+
+Tambah User:
+1. Klik "Tambah User"
+2. Isi form:
+   - Nama, NRP, Email
+   - Password
+   - Role (Admin/Co-Admin/User)
+3. Klik "Simpan"
+
+[GAMBAR: Form User]
+
+Edit/Hapus User:
+- Klik "Edit" untuk ubah
+- Klik "Hapus" untuk remove
+
+================================================================================
+FAQ & TROUBLESHOOTING
+================================================================================
+
+1. Lupa Password
+   
+   Solusi:
+   - Service/Peminjaman: Hubungi admin untuk reset
+   - Arsip: Hubungi admin-arsip
+
+2. Icon Tidak Muncul
+   
+   Solusi:
+   - Clear cache browser (Ctrl+Shift+Del)
+   - Hard refresh (Ctrl+F5)
+   - Cek koneksi internet
+
+3. Upload Lampiran Gagal
+   
+   Cek:
+   - Format file (PDF/DOC/XLS/JPG/PNG)
+   - Ukuran max 10MB
+   - Koneksi internet stabil
+
+4. Data Tidak Muncul
+   
+   Solusi:
+   - Refresh halaman (F5)
+   - Cek filter yang aktif
+   - Logout & login kembali
+
+5. Tidak Bisa Login
+   
+   Cek:
+   - NRP & password benar
+   - Caps Lock off
+   - Akun sudah terdaftar
+   - Browser cookies enabled
+
+6. Export/Print Tidak Berfungsi
+   
+   Solusi:
+   - Pastikan login sebagai user terdaftar
+   - Cek browser pop-up blocker
+   - Gunakan browser lain
+
+7. Tombol Tidak Responsif
+   
+   Solusi:
+   - Clear cache browser
+   - Gunakan browser terbaru
+   - Disable browser extensions
+
+================================================================================
+KONTAK SUPPORT
+================================================================================
+
+Admin Service: admin-service@kodiklat.mil
+Admin Peminjaman: admin-peminjaman@kodiklat.mil  
+Admin Arsip: admin-arsip@kodiklat.mil
+
+Hotline: 0812-XXXX-XXXX
+
+================================================================================
+
+Versi: 1.1  
+Terakhir Diupdate: 5 November 2025  
+Developed by: Tim IT KODIKLAT TNI-AD
+
+================================================================================
+UPDATE TERBARU (v1.1)
+================================================================================
+
+Modul Peminjaman Barang:
+- Default tampilan menampilkan semua data (tanpa filter otomatis)
+- Filter aktif setelah user klik "Tampilkan Data"
+- Button action ukuran konsisten (150px)
+- Fitur cetak surat peminjaman
+- UI lebih informatif dengan icon dan badge

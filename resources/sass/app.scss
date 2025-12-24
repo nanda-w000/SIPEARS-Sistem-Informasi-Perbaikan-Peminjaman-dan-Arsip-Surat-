@@ -1,0 +1,31 @@
+// Fonts
+@import url('https://fonts.bunny.net/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// Bagian bawah resources/sass/app.scss
+
+// Custom Styling untuk Navbar Hijau Tua
+$tni-green: #004d40;
+$light-green: #b2dfdb;
+
+.bg-custom-green {
+    background-color: $tni-green !important; /* Hijau Tua Khas */
+}
+
+// Pastikan semua link di navbar ini berwarna Putih
+.bg-custom-green .navbar-brand,
+.bg-custom-green .navbar-nav .nav-link,
+.bg-custom-green .dropdown-toggle {
+    color: #ffffff !important;
+}
+
+// Hover effect
+.bg-custom-green .navbar-nav .nav-link:hover,
+.bg-custom-green .dropdown-toggle:hover {
+    color: $light-green !important; 
+}

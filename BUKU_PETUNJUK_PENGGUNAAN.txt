@@ -1,0 +1,392 @@
+# ============================================================
+#           BUKU PETUNJUK PENGGUNAAN WEBSITE
+#             Panduan Lengkap Menjalankan Server
+# ============================================================
+
+## 📌 DAFTAR ISI
+
+1. Persiapan Awal
+2. Cara Menjalankan Server (Menggunakan Shortcut)
+3. Kredensial Akun Admin
+4. Akses Website
+5. Cara Menghentikan Server
+6. Troubleshooting
+
+============================================================
+
+## 1. PERSIAPAN AWAL
+
+Sebelum menjalankan server, pastikan:
+
+✅ XAMPP sudah terinstall
+✅ MySQL sudah berjalan
+✅ Database sudah dibuat
+✅ Apache (opsional - hanya jika perlu phpMyAdmin)
+
+### Cara Menjalankan MySQL:
+1. Buka XAMPP Control Panel
+2. Klik tombol "Start" pada MySQL
+3. Tunggu hingga statusnya berubah menjadi hijau
+
+### Apakah Apache Perlu Dinyalakan?
+
+**TIDAK WAJIB** untuk menjalankan website Laravel.
+
+📌 **Kapan MySQL SAJA sudah cukup:**
+- Menjalankan website dengan `php artisan serve`
+- Website sudah bisa diakses tanpa Apache
+- File .bat shortcut sudah menggunakan `php artisan serve`
+
+📌 **Kapan Apache PERLU dinyalakan:**
+- Jika ingin akses phpMyAdmin (http://localhost/phpmyadmin)
+- Untuk manage database via web interface
+- Untuk membuat/menghapus database dengan GUI
+
+**Kesimpulan:** 
+- **Wajib:** MySQL ✅
+- **Opsional:** Apache (hanya jika perlu phpMyAdmin) ⭕
+
+Untuk penggunaan normal website, cukup start MySQL saja!
+
+============================================================
+
+## 2. CARA MENJALANKAN SERVER
+
+### OPSI A: Website Gabungan (3Website - Semua Module)
+
+📂 Lokasi: d:\xampp\htdocs\3Website
+🔗 URL: http://localhost:8000
+
+**Cara Jalankan:**
+Double-click file: `START_SERVER.bat`
+
+Atau manual via Command Prompt:
+```
+cd d:\xampp\htdocs\3Website
+php artisan serve
+```
+
+---
+
+### OPSI B: Website Terpisah (3 Module Independen)
+
+Setelah menjalankan script pemisahan, Anda bisa jalankan masing-masing:
+
+#### 1️⃣ PEMINJAMAN BARANG
+📂 Lokasi: d:\xampp\htdocs\peminjaman-barang
+🔗 URL: http://localhost:8001
+📄 Shortcut: `START_PEMINJAMAN.bat`
+
+**Cara Manual:**
+```
+cd d:\xampp\htdocs\peminjaman-barang
+php artisan serve --port=8001
+```
+
+---
+
+#### 2️⃣ PERBAIKAN BARANG (SERVICE)
+📂 Lokasi: d:\xampp\htdocs\perbaikan-barang
+🔗 URL: http://localhost:8002
+📄 Shortcut: `START_PERBAIKAN.bat`
+
+**Cara Manual:**
+```
+cd d:\xampp\htdocs\perbaikan-barang
+php artisan serve --port=8002
+```
+
+---
+
+#### 3️⃣ PENGARSIPAN SURAT
+📂 Lokasi: d:\xampp\htdocs\pengarsipan-surat
+🔗 URL: http://localhost:8003
+📄 Shortcut: `START_ARSIP.bat`
+
+**Cara Manual:**
+```
+cd d:\xampp\htdocs\pengarsipan-surat
+php artisan serve --port=8003
+```
+
+---
+
+### OPSI C: Jalankan Semua Server Sekaligus
+
+📄 Shortcut: `START_ALL_SERVERS.bat`
+
+Double-click file ini untuk membuka 3 window server sekaligus:
+- Peminjaman Barang (Port 8001)
+- Perbaikan Barang (Port 8002)
+- Pengarsipan Surat (Port 8003)
+
+============================================================
+
+## 3. KREDENSIAL AKUN ADMIN
+
+### 🔐 3WEBSITE (Semua Module Gabungan)
+
+Database: `3website`
+
+#### Admin Peminjaman
+- Email: (Belum ada default, harus register manual)
+- Role: admin-peminjaman
+- Cara buat: Register user kemudian assign role via database
+
+#### Admin Service
+- Email: (Check di database atau seeder)
+- Password: password
+- Role: admin-service
+
+#### Admin Arsip
+- Email: (Lihat ArsipSuratSeeder.php untuk detail)
+- Password: password
+- Role: admin-arsip
+
+**CATATAN:** Untuk project 3Website yang existing, kredensial 
+admin tergantung pada data di database. Cek tabel `users` dan 
+`model_has_roles` untuk melihat user mana yang punya role admin.
+
+---
+
+### 🔐 PEMINJAMAN BARANG (Terpisah)
+
+Database: `peminjaman_barang`
+
+#### User Admin
+Belum ada default seeder untuk admin. 
+
+**Cara Membuat Admin:**
+1. Register user baru via website
+2. Login ke phpMyAdmin
+3. Buka database `peminjaman_barang`
+4. Jalankan query:
+```sql
+-- Cari ID user yang baru dibuat
+SELECT * FROM users;
+
+-- Assign role admin (ganti 1 dengan ID user)
+INSERT INTO model_has_roles (role_id, model_type, model_id)
+VALUES (1, 'App\\Models\\User', 1);
+```
+
+Atau via Artisan Tinker:
+```php
+php artisan tinker
+$user = User::find(1);  // Ganti 1 dengan ID user
+$user->assignRole('admin-peminjaman');
+```
+
+---
+
+### 🔐 PERBAIKAN BARANG (Terpisah)
+
+Database: `perbaikan_barang`
+
+#### Admin Service (Default)
+- Email: admin@service.com
+- Password: password
+- Role: admin-service
+
+**Login di:** http://localhost:8002/login
+
+**PENTING:** 
+- Tidak ada registrasi publik untuk module ini
+- Hanya admin yang bisa login
+- Untuk menambah admin baru, modifikasi ServiceAdminSeeder.php
+
+---
+
+### 🔐 PENGARSIPAN SURAT (Terpisah)
+
+Database: `pengarsipan_surat`
+
+#### Admin Arsip
+Kredensial tergantung pada ArsipSuratSeeder.php
+
+**Default seeder biasanya membuat:**
+- Nama: Admin Arsip / nama dari seeder
+- Email: (Check file database/seeders/ArsipSuratSeeder.php)
+- Password: password
+- Role: admin-arsip
+
+**Untuk melihat kredensial:**
+1. Buka file: `database/seeders/ArsipSuratSeeder.php`
+2. Cari bagian User::create()
+3. Lihat email dan password yang di-set
+
+**Login di:** http://localhost:8003/login
+
+============================================================
+
+## 4. AKSES WEBSITE
+
+### 3Website (Gabungan)
+- Landing Page: http://localhost:8000
+- Login Peminjaman: http://localhost:8000/login
+- Login Service: http://localhost:8000/login
+- Dashboard Arsip: http://localhost:8000/arsip/dashboard
+
+### Peminjaman Barang (Terpisah)
+- Home: http://localhost:8001
+- Login: http://localhost:8001/login
+- Register: http://localhost:8001/register
+- Dashboard: http://localhost:8001/peminjaman
+
+### Perbaikan Barang (Terpisah)
+- Public Page: http://localhost:8002
+- Admin Login: http://localhost:8002/login
+- Admin Dashboard: http://localhost:8002/admin
+
+### Pengarsipan Surat (Terpisah)
+- Dashboard: http://localhost:8003/arsip/dashboard
+- Login: http://localhost:8003/login
+- Register: http://localhost:8003/register
+- Daftar Surat: http://localhost:8003/arsip/mails
+
+============================================================
+
+## 5. CARA MENGHENTIKAN SERVER
+
+### Jika Menggunakan Shortcut (.bat file):
+1. Klik pada window server yang sedang berjalan
+2. Tekan CTRL + C
+3. Ketik 'Y' jika ditanya "Terminate batch job? (Y/N)"
+4. Atau langsung close window
+
+### Jika Manual via Command Prompt:
+1. Klik pada window Command Prompt
+2. Tekan CTRL + C
+3. Server akan berhenti
+
+### Menghentikan Semua Server Sekaligus:
+Jika Anda menjalankan START_ALL_SERVERS.bat:
+1. Close semua 3 window server yang terbuka
+2. Atau tekan CTRL + C di masing-masing window
+
+============================================================
+
+## 6. TROUBLESHOOTING
+
+### ❌ Error: "Address already in use"
+
+**Penyebab:** Port sudah digunakan oleh aplikasi lain
+
+**Solusi:**
+1. Cek apakah ada server yang masih berjalan
+2. Buka Task Manager, cari proses "php.exe" dan end task
+3. Atau gunakan port berbeda:
+   ```
+   php artisan serve --port=9000
+   ```
+
+---
+
+### ❌ Error: "SQLSTATE[HY000] [1049] Unknown database"
+
+**Penyebab:** Database belum dibuat
+
+**Solusi:**
+1. Buka phpMyAdmin (http://localhost/phpmyadmin)
+2. Buat database yang sesuai:
+   - 3website
+   - peminjaman_barang
+   - perbaikan_barang
+   - pengarsipan_surat
+
+---
+
+### ❌ Error: "Class not found"
+
+**Solusi:**
+```
+composer dump-autoload
+```
+
+---
+
+### ❌ Server berjalan tapi halaman Error 500
+
+**Solusi:**
+```
+php artisan config:clear
+php artisan cache:clear
+php artisan view:clear
+```
+
+---
+
+### ❌ MySQL tidak bisa start di XAMPP
+
+**Solusi:**
+1. Cek apakah port 3306 digunakan aplikasi lain
+2. Restart XAMPP Control Panel
+3. Atau restart komputer
+
+---
+
+### ❌ Tidak bisa login
+
+**Solusi:**
+1. Pastikan database sudah di-migrate dan seed
+2. Cek kredensial di section 3 dokumen ini
+3. Reset password via database jika perlu:
+   ```sql
+   UPDATE users SET password = '$2y$12$abcdef...' WHERE email = 'user@example.com';
+   ```
+   Note: Password hash untuk "password" adalah:
+   $2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
+
+---
+
+### ❌ Foto/File tidak muncul
+
+**Solusi:**
+Jalankan storage link:
+```
+php artisan storage:link
+```
+
+============================================================
+
+## 7. TIPS & CATATAN PENTING
+
+✅ **Selalu jalankan MySQL di XAMPP sebelum start server**
+   Tanpa MySQL, website tidak akan bisa mengakses database
+
+✅ **Gunakan port berbeda untuk setiap server**
+   - 3Website: 8000
+   - Peminjaman: 8001
+   - Service: 8002
+   - Arsip: 8003
+
+✅ **Untuk production/deployment:**
+   - Jangan gunakan `php artisan serve`
+   - Gunakan web server seperti Apache atau Nginx
+   - Set APP_ENV=production di .env
+   - Jalankan: php artisan config:cache
+
+✅ **Backup database secara berkala**
+   Export database via phpMyAdmin
+
+✅ **Password default seeder biasanya: password**
+   Ingat untuk mengganti password di production!
+
+============================================================
+
+## 8. KONTAK & BANTUAN
+
+Jika mengalami masalah yang tidak tercantum di sini:
+
+1. Cek file log: `storage/logs/laravel.log`
+2. Lihat dokumentasi tambahan di folder project
+3. Google error message yang muncul
+
+============================================================
+
+📅 Terakhir Diperbarui: 08 Desember 2025
+📖 Versi Dokumen: 1.0
+
+============================================================
+                    SELAMAT MENGGUNAKAN!
+============================================================

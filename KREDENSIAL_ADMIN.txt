@@ -1,0 +1,121 @@
+# ========================================
+#     KREDENSIAL ADMIN - QUICK REFERENCE
+# ========================================
+
+## 🔐 3WEBSITE (Project Gabungan)
+
+Database: 3website
+URL: http://localhost:8000
+
+### Admin Service
+Email: (Check database atau seeder file)
+Password: password
+Role: admin-service
+
+### Admin Arsip
+Email: (Lihat ArsipSuratSeeder.php)
+Password: password
+Role: admin-arsip
+
+### Admin Peminjaman
+- Belum ada default admin
+- Harus assign role manual via database atau tinker
+
+**PENTING:** Untuk melihat user admin yang ada:
+```sql
+SELECT u.*, r.name as role_name 
+FROM users u 
+JOIN model_has_roles mhr ON u.id = mhr.model_id 
+JOIN roles r ON mhr.role_id = r.id;
+```
+
+========================================
+
+## 🔐 PEMINJAMAN BARANG (Terpisah)
+
+Database: peminjaman_barang
+URL: http://localhost:8001
+
+### Admin (Manual Setup)
+- Email: (Buat via register)
+- Password: (Sesuai register)
+- Role: admin-peminjaman
+
+**Cara assign role:**
+```bash
+php artisan tinker
+$user = User::find(1);
+$user->assignRole('admin-peminjaman');
+```
+
+========================================
+
+## 🔐 PERBAIKAN BARANG (Terpisah)
+
+Database: perbaikan_barang
+URL: http://localhost:8002
+
+### Admin Service (Default)
+Email: admin@service.com
+Password: password
+Role: admin-service
+
+✅ Sudah dibuat otomatis via ServiceAdminSeeder
+
+========================================
+
+## 🔐 PENGARSIPAN SURAT (Terpisah)
+
+Database: pengarsipan_surat
+URL: http://localhost:8003
+
+### Admin Arsip
+Email: (Lihat ArsipSuratSeeder.php file)
+Password: password
+Role: admin-arsip
+
+**Lokasi file:**
+database/seeders/ArsipSuratSeeder.php
+
+========================================
+
+## 📝 CATATAN PENTING
+
+1. **Password default seeder = "password"**
+   
+2. **Untuk production, GANTI password ini!**
+
+3. **Cara reset password via database:**
+   ```sql
+   UPDATE users 
+   SET password = '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi' 
+   WHERE email = 'user@example.com';
+   ```
+   (Password hash di atas = "password")
+
+4. **Cek user & role via phpMyAdmin:**
+   - Buka tabel `users` untuk melihat semua user
+   - Buka tabel `model_has_roles` untuk melihat role assignment
+
+========================================
+
+## 🚀 QUICK START SERVERS
+
+**3Website (Semua Module):**
+```
+START_SERVER.bat
+```
+
+**Module Terpisah:**
+```
+START_PEMINJAMAN.bat  (Port 8001)
+START_PERBAIKAN.bat   (Port 8002)
+START_ARSIP.bat       (Port 8003)
+```
+
+**Semua Sekaligus:**
+```
+START_ALL_SERVERS.bat
+```
+
+========================================

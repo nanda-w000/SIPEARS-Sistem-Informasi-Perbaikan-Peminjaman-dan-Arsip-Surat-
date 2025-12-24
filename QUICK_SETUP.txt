@@ -1,0 +1,75 @@
+================================================================================
+QUICK SETUP GUIDE - Sistem Informasi Terpadu KODIKLAT TNI-AD
+================================================================================
+
+PERSYARATAN:
+------------
+✓ PHP 8.2+
+✓ Composer
+✓ Node.js & NPM
+✓ MySQL Server
+
+
+LANGKAH CEPAT:
+--------------
+
+1. Copy folder project ke komputer baru
+   (SKIP: node_modules, vendor, .env)
+
+2. Buat database MySQL:
+   CREATE DATABASE 3website;
+
+3. Copy & edit .env:
+   copy .env.example .env
+   (Edit DB_DATABASE, DB_USERNAME, DB_PASSWORD)
+
+4. Install dependencies:
+   composer install
+   npm install
+
+5. Setup Laravel:
+   php artisan key:generate
+   php artisan storage:link
+   -----------------------------------------------
+   php artisan migrate
+   php artisan db:seed
+
+6. Jalankan server:
+   
+   OPSI A - Satu command:
+   composer dev
+   
+   OPSI B - Manual (3 terminal):
+   php artisan serve
+   php artisan queue:work
+   npm run dev
+
+7. Akses: http://127.0.0.1:8000
+
+
+LOGIN DEFAULT:
+--------------
+Service        : 31240001 / password
+Peminjaman     : 31230005 / password
+Arsip (Admin)  : 31220001 / password
+
+
+TROUBLESHOOTING CEPAT:
+----------------------
+Error 500           → php artisan config:clear
+Blank page          → npm run dev
+Database error      → Cek .env, cek MySQL running
+Port already used   → php artisan serve --port=8001
+Permission error    → chmod -R 775 storage bootstrap/cache (Linux/Mac)
+
+
+================================================================================
+
+admin perbaikan 
+12345678 / adminservice
+
+admin Peminjaman
+1234567 / admin123
+
+admin pengarsipan
+10001 / adminarsip
